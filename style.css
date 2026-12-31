@@ -1,0 +1,485 @@
+
+:root {
+    --gold: #d8b76c;
+    --light-gold: #f5dfa4;
+    --dark-gold: #8b6936;
+    --emerald: #183b2b;
+    --black: #080e0b;
+    --cream: #eee5d0;
+    --muted: #a6b5a8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--cream);
+    background:
+        radial-gradient(
+            ellipse at top,
+            #254735 0%,
+            #101e17 35%,
+            #080e0b 80%
+        );
+    background-attachment: fixed;
+    font-family: "Montserrat", sans-serif;
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse at 15% 25%,
+            #8e9e5920,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 60%,
+            #c8a45a15,
+            transparent 35%
+        );
+}
+
+h1, h2, h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--light-gold);
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 700;
+    margin: 16px 0;
+    text-shadow: 0 4px 15px #0008;
+}
+
+h2 {
+    font-size: clamp(20px, 3vw, 30px);
+    margin: 12px 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+    line-height: 1.8;
+}
+
+.subtitle {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    color: var(--muted);
+    margin: 10px 0 24px;
+}
+
+.panel {
+    border: 1px solid #b9984d50;
+    background: linear-gradient(
+        145deg,
+        #ffffff07,
+        #00000025
+    );
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow:
+        0 12px 35px #0005,
+        inset 0 1px 0 #ffffff0a;
+}
+
+.ring {
+    width: 85px;
+    height: 85px;
+    margin: 15px auto 28px;
+    border-radius: 50%;
+    border: 6px solid var(--gold);
+    background: transparent;
+    box-shadow:
+        0 0 8px #f5dfa4,
+        0 0 35px #cba44c66,
+        inset 0 0 15px #cba44c66;
+    position: relative;
+    animation: ringGlow 4s ease-in-out infinite;
+}
+
+.ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 1px solid #fff2bb;
+    border-radius: 50%;
+}
+
+@keyframes ringGlow {
+    50% {
+        box-shadow:
+            0 0 15px #f5dfa4,
+            0 0 50px #cba44c88,
+            inset 0 0 20px #cba44c88;
+    }
+}
+
+.ornament {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px auto;
+    max-width: 450px;
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dark-gold)
+    );
+}
+
+.ornament::after {
+    transform: rotate(180deg);
+}
+
+/* Login */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.login-panel {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    background-color: #101e17c9;
+}
+
+.login-panel h1 {
+    font-size: 36px;
+}
+
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 18px 0 9px;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #9f82475c;
+    border-radius: 7px;
+    background: #080e0b99;
+    padding: 15px;
+    color: var(--cream);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    color-scheme: dark;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px #d8b76c22;
+}
+
+button {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #171b10;
+    background: linear-gradient(
+        110deg,
+        #a67d39,
+        #f0d89a,
+        #b08a46
+    );
+    border: 1px solid #f5dfa480;
+    border-radius: 7px;
+    padding: 16px 20px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 22px;
+    box-shadow: 0 5px 18px #0005;
+    transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px #d8b76c33;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-button {
+    width: auto;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid #b9984d60;
+    box-shadow: none;
+    font-size: 11px;
+}
+
+.quote {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.error {
+    color: #ffaaaa;
+    font-size: 12px;
+}
+
+/* Dashboard */
+
+#dashboard {
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+nav .eyebrow {
+    margin: 0 0 5px;
+}
+
+nav button {
+    margin: 0;
+}
+
+#welcomeUser {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 0 35px;
+}
+
+.balance {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(48px, 10vw, 108px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: var(--light-gold);
+    text-shadow:
+        0 0 35px #d8b76c44,
+        0 6px 10px #0008;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+#battleCry {
+    letter-spacing: 2px;
+    font-size: clamp(16px, 3vw, 25px);
+}
+
+.progress-track {
+    height: 13px;
+    background: #ffffff12;
+    border: 1px solid #b9984d44;
+    border-radius: 30px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #456f43,
+        #9ba65e,
+        #f0d489
+    );
+    border-radius: 30px;
+    transition: width 1s ease;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    text-align: center;
+    padding: 24px 12px;
+}
+
+.stat strong {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(20px, 3vw, 31px);
+    color: var(--light-gold);
+}
+
+.payment-panel,
+.history-panel {
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#paymentMessage {
+    font-size: 13px;
+    color: var(--light-gold);
+    line-height: 1.6;
+}
+
+.transaction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #b9984d25;
+    padding: 20px 0;
+}
+
+.transaction-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.transaction-info strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.transaction-info small {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.transaction-amount {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 22px;
+    color: var(--light-gold);
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px 0 35px;
+    color: var(--muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 20px;
+}
+
+footer small {
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.debt-free .balance {
+    color: #fff2b3;
+    text-shadow: 0 0 45px #e9bc62;
+}
+
+@media (max-width: 600px) {
+    #dashboard {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 15px 5px;
+    }
+
+    .stat .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    .transaction-amount {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
